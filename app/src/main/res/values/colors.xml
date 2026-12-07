@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lavender">#E8C0FC</color>
+    <color name="sky_blue">#A8DEFA</color>
+    <color name="mint">#D0F4E0</color>
+    <color name="butter_yellow">#FCF5BF</color>
+    <color name="pink">#FF99C8</color>
+
+    <color name="dark_pink">#851749</color>
+    <color name="dark_yellow">#CC7A21</color>
+    <color name="dark_green">#2C9459</color>
+    <color name="dark_purple">#8F53AD</color>
+    <color name="dark_blue">#205875</color>
+
+
+    <color name="white">#FFFFFF</color>
+    <color name="text_dark">#4A4A4A</color>
+    <color name="text_gray">#8A8A8A</color>
+
+
+    <color name="correct">#7ED6A5</color>
+    <color name="wrong">#FF8A8A</color>
+</resources>
