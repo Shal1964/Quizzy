@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:orientation="vertical"
+    tools:context=".fragments.HomeFragment">
+
+    <!-- ===== HEADER (TETAP, TIDAK ikut scroll) ===== -->
+    <LinearLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="70dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="0dp">
+
+        <!-- Banner Explore Categories -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bannerExplore"
+            android:layout_width="match_parent"
+            android:layout_height="128dp"
+            android:background="@drawable/bg_banner_explore">
+
+            <TextView
+                android:id="@+id/tvBannerTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:fontFamily="@font/fredoka_one"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/home_banner_title"
+                android:textColor="@android:color/black"
+                android:textSize="27sp"
+                app:layout_constraintBottom_toTopOf="@id/tvBannerSubtitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/tvBannerSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/inter_medium"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/home_banner_subtitle"
+                android:textColor="@android:color/black"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/tvBannerTitle"
+                app:layout_constraintTop_toBottomOf="@id/tvBannerTitle" />
+
+            <ImageView
+                android:id="@+id/ivBannerMonster"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@string/splash_monster_desc"
+                android:scaleType="fitEnd"
+                android:src="@drawable/home_page"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Search bar -->
+        <FrameLayout
+            android:id="@+id/searchContainer"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="44dp"
+            android:background="@drawable/bg_search">
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:fontFamily="@font/inter_medium"
+                android:hint="@string/home_search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="18dp"
+                android:paddingEnd="48dp"
+                android:textColor="@android:color/black"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/ivSearch"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center_vertical|end"
+                android:layout_marginEnd="16dp"
+                android:contentDescription="@string/home_search_hint"
+                android:src="@drawable/ic_search" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ===== LIST KATEGORI (SCROLL) ===== -->
+    <ScrollView
+        android:id="@+id/scrollCategories"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="41dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="0dp">
+
+            <!-- Baris 1: Art & Literature | Film & TV -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardArtLiterature"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginEnd="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#D6C6F5"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_art_literature"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/art_literature" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardFilmTv"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginStart="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FF9FC8"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_film_tv"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/film_tv" />
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Baris 2: Food & Drink | General Knowledge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardFoodDrink"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginEnd="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFD3A5"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_food_drink"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/food_drink" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardGeneralKnowledge"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginStart="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FCF3BE"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_general_knowledge"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/general_knowledge" />
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Baris 3: Geography | History -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardGeography"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginEnd="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#C4E8F2"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_geography"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/geography" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardHistory"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginStart="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#A9C4F7"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_history"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/history" />
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Baris 4: Music | Science -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardMusic"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginEnd="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#E6BFEF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_music"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/music" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardScience"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginStart="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#D4F5E2"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_science"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/science" />
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Baris 5: Society & Culture | Sports -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardSocietyCulture"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginEnd="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFD3D3"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_society_culture"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/society_culture" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardSports"
+                    android:layout_width="0dp"
+                    android:layout_height="117dp"
+                    android:layout_marginStart="17dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#A9DDFB"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cat_sports"
+                        android:padding="10dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/sports" />
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

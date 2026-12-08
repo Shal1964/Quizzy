@@ -1,3 +1,44 @@
 <resources>
     <string name="app_name">Quizzy</string>
+    <string name="splash_title">Let’s start\nQuiz!</string>
+    <string name="splash_description">wellcome to Quizzy, Where learning meets fun.\nChallenge your mind, explore new knowledge, and\ntest what you know with exciting trivia questions!</string>
+    <string name="splash_button">Let’s start game</string>
+    <string name="splash_monster_desc">Monster maskot Quizzy</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Home -->
+    <string name="home_banner_title">Explore\nCategories</string>
+    <string name="home_banner_subtitle">choose your topic and\nstart playing</string>
+    <string name="home_search_hint">Search</string>
+
+    <!-- Kategori -->
+    <string name="cat_general_knowledge">General Knowledge</string>
+    <string name="cat_history">History</string>
+    <string name="cat_sports">Sports</string>
+    <string name="cat_geography">Geography</string>
+    <string name="cat_art_literature">Art &amp; Literature</string>
+    <string name="cat_film_tv">Film &amp; TV</string>
+    <string name="cat_food_drink">Food &amp; Drink</string>
+    <string name="cat_music">Music</string>
+    <string name="cat_science">Science</string>
+    <string name="cat_society_culture">Society &amp; Culture</string>
+
+
+    <!-- Bottom nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="difficulty_title">Choose Your Challenge</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_start">Start</string>
+
+    <string name="package_question_label">Question</string>
+
+    <string name="package_error">Gagal memuat paket. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="package_empty">Belum ada paket untuk kategori ini.</string>
+
 </resources>
