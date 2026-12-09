@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tv_header"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="10dp"
+    android:background="@color/mint"
+    android:fontFamily="@font/inter_bold"
+    android:gravity="center"
+    android:text="Correct Answer"
+    android:textColor="@color/dark_green"
+    android:textSize="15sp" />
