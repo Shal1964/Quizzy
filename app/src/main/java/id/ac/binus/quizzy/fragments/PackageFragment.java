@@ -1,5 +1,6 @@
 package id.ac.binus.quizzy.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -8,7 +9,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,10 +27,13 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import id.ac.binus.quizzy.R;
+import id.ac.binus.quizzy.activities.QuizActivity;
 import id.ac.binus.quizzy.adapters.PackageAdapter;
 import id.ac.binus.quizzy.models.QuizPackage;
 
@@ -39,6 +42,7 @@ public class PackageFragment extends Fragment {
     private static final String ARG_CATEGORY_NAME = "category_name";
     private static final String ARG_CATEGORY_KEY = "category_key";
     private static final String ARG_DIFFICULTY = "difficulty";
+    private static final int QUESTIONS_PER_QUIZ = 10;
 
     private String categoryName;
     private String categoryKey;
@@ -95,8 +99,13 @@ public class PackageFragment extends Fragment {
         rvPackages.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         adapter = new PackageAdapter(quizPackage -> {
-            // TODO: pindah ke halaman soal, kirim quizPackage.getQuestionsJson()
-            Toast.makeText(requireContext(), quizPackage.getTitle(), Toast.LENGTH_SHORT).show();
+            // Pindah ke halaman soal dengan soal dari paket yang dipilih
+            Intent intent = new Intent(requireContext(), QuizActivity.class);
+            intent.putExtra("category", categoryKey);
+            intent.putExtra("category_name", categoryName);
+            intent.putExtra("difficulty", difficulty);
+            intent.putExtra("questions_json", quizPackage.getQuestionsJson());
+            startActivity(intent);
         });
         rvPackages.setAdapter(adapter);
 
@@ -166,17 +175,31 @@ public class PackageFragment extends Fragment {
             group.put(q);
         }
 
+        // Paket dengan topik terbanyak di atas
+        List<Map.Entry<String, JSONArray>> entries = new ArrayList<>(groups.entrySet());
+        Collections.sort(entries, (a, b) -> b.getValue().length() - a.getValue().length());
+
         List<QuizPackage> packages = new ArrayList<>();
-        for (Map.Entry<String, JSONArray> entry : groups.entrySet()) {
+        for (Map.Entry<String, JSONArray> entry : entries) {
+            JSONArray quiz = takeTenQuestions(entry.getValue(), questions);
             packages.add(new QuizPackage(
                     formatTitle(entry.getKey()),
-                    entry.getValue().length(),
-                    entry.getValue().toString()));
+                    quiz.length(),
+                    quiz.toString()));
         }
-
-        // Paket dengan soal terbanyak di atas
-        Collections.sort(packages, (a, b) -> b.getQuestionCount() - a.getQuestionCount());
         return packages;
+    }
+
+    // Setiap kuis 10 soal: ambil dari topiknya dulu, kalau kurang tambah dari kategori yang sama
+    private JSONArray takeTenQuestions(JSONArray group, JSONArray allQuestions) throws Exception {
+        Set<JSONObject> picked = new LinkedHashSet<>();
+        for (int i = 0; i < group.length() && picked.size() < QUESTIONS_PER_QUIZ; i++) {
+            picked.add(group.getJSONObject(i));
+        }
+        for (int i = 0; i < allQuestions.length() && picked.size() < QUESTIONS_PER_QUIZ; i++) {
+            picked.add(allQuestions.getJSONObject(i));
+        }
+        return new JSONArray(picked);
     }
 
     // "society_and_culture" -> "Society And Culture"
