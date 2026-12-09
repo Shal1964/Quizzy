@@ -1,3 +1,4 @@
+
 package id.ac.binus.quizzy.models;
 
 public class QuizHistory {
@@ -10,10 +11,20 @@ public class QuizHistory {
     private int total;
     private String playedAt;
 
+    // Jumlah jawaban benar, dihitung dari total - wrong answers
+    private int correctCount;
+
     public QuizHistory() {
     }
 
-    public QuizHistory(int userId, String category, String difficulty, int score, int total, String playedAt) {
+    public QuizHistory(
+            int userId,
+            String category,
+            String difficulty,
+            int score,
+            int total,
+            String playedAt
+    ) {
         this.userId = userId;
         this.category = category;
         this.difficulty = difficulty;
@@ -22,7 +33,15 @@ public class QuizHistory {
         this.playedAt = playedAt;
     }
 
-    public QuizHistory(int id, int userId, String category, String difficulty, int score, int total, String playedAt) {
+    public QuizHistory(
+            int id,
+            int userId,
+            String category,
+            String difficulty,
+            int score,
+            int total,
+            String playedAt
+    ) {
         this.id = id;
         this.userId = userId;
         this.category = category;
@@ -86,5 +105,13 @@ public class QuizHistory {
 
     public void setPlayedAt(String playedAt) {
         this.playedAt = playedAt;
+    }
+
+    public int getCorrectCount() {
+        return correctCount;
+    }
+
+    public void setCorrectCount(int correctCount) {
+        this.correctCount = correctCount;
     }
 }

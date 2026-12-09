@@ -31,7 +31,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_PASSWORD = "password";
     public static final String COL_PHONE = "phone";
 
-
     public static final String COL_USER_ID = "user_id";
     public static final String COL_CATEGORY = "category";
     public static final String COL_DIFFICULTY = "difficulty";
@@ -39,11 +38,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_TOTAL = "total";
     public static final String COL_PLAYED_AT = "played_at";
 
-
     public static final String COL_HISTORY_ID = "history_id";
     public static final String COL_QUESTION = "question";
     public static final String COL_USER_ANSWER = "user_answer";
     public static final String COL_CORRECT_ANSWER = "correct_answer";
+
+    // =========================
+    // CREATE TABLE
+    // =========================
 
     private static final String CREATE_USERS =
             "CREATE TABLE " + TABLE_USERS + " ("
@@ -75,7 +77,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     + TABLE_QUIZ_HISTORY + "(" + COL_ID + "))";
 
     public DatabaseHelper(Context context) {
-        super(context.getApplicationContext(), DATABASE_NAME, null, DATABASE_VERSION);
+        super(
+                context.getApplicationContext(),
+                DATABASE_NAME,
+                null,
+                DATABASE_VERSION
+        );
     }
 
     @Override
@@ -92,17 +99,30 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    public void onUpgrade(
+            SQLiteDatabase db,
+            int oldVersion,
+            int newVersion
+    ) {
         // Child tables first, because of the foreign keys
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_WRONG_ANSWERS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_QUIZ_HISTORY);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+
         onCreate(db);
     }
 
+    // =========================
+    // USER MANAGEMENT
+    // =========================
 
-    public boolean registerUser(String email, String password, String phone) {
+    public boolean registerUser(
+            String email,
+            String password,
+            String phone
+    ) {
         ContentValues values = new ContentValues();
+
         values.put(COL_EMAIL, email);
         values.put(COL_PASSWORD, password);
         values.put(COL_PHONE, phone);
@@ -113,44 +133,86 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public boolean isEmailExists(String email) {
-        try (SQLiteDatabase db = getReadableDatabase();
-             Cursor cursor = db.query(TABLE_USERS, new String[]{COL_ID},
-                     COL_EMAIL + " = ?", new String[]{email},
-                     null, null, null)) {
+
+        try (
+                SQLiteDatabase db = getReadableDatabase();
+                Cursor cursor = db.query(
+                        TABLE_USERS,
+                        new String[]{COL_ID},
+                        COL_EMAIL + " = ?",
+                        new String[]{email},
+                        null,
+                        null,
+                        null
+                )
+        ) {
             return cursor.moveToFirst();
         }
     }
 
     public User checkLogin(String email, String password) {
-        return findUser(COL_EMAIL + " = ? AND " + COL_PASSWORD + " = ?",
-                new String[]{email, password});
+
+        return findUser(
+                COL_EMAIL + " = ? AND " + COL_PASSWORD + " = ?",
+                new String[]{email, password}
+        );
     }
 
     public User getUserById(int id) {
-        return findUser(COL_ID + " = ?", new String[]{String.valueOf(id)});
+
+        return findUser(
+                COL_ID + " = ?",
+                new String[]{String.valueOf(id)}
+        );
     }
 
     private User findUser(String selection, String[] selectionArgs) {
-        try (SQLiteDatabase db = getReadableDatabase();
-             Cursor cursor = db.query(TABLE_USERS, null, selection, selectionArgs,
-                     null, null, null)) {
+
+        try (
+                SQLiteDatabase db = getReadableDatabase();
+                Cursor cursor = db.query(
+                        TABLE_USERS,
+                        null,
+                        selection,
+                        selectionArgs,
+                        null,
+                        null,
+                        null
+                )
+        ) {
+
             if (!cursor.moveToFirst()) {
                 return null;
             }
+
             return new User(
                     cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_EMAIL)),
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_PASSWORD)),
-                    cursor.getString(cursor.getColumnIndexOrThrow(COL_PHONE)));
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_PHONE))
+            );
         }
     }
 
+    // =========================
+    // INSERT QUIZ HISTORY
+    // =========================
 
-    public long insertQuizHistory(int userId, String category, String difficulty,
-                                  int score, int total) {
-        String now = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date());
+    public long insertQuizHistory(
+            int userId,
+            String category,
+            String difficulty,
+            int score,
+            int total
+    ) {
+
+        String now = new SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss",
+                Locale.US
+        ).format(new Date());
 
         ContentValues values = new ContentValues();
+
         values.put(COL_USER_ID, userId);
         values.put(COL_CATEGORY, category);
         values.put(COL_DIFFICULTY, difficulty);
@@ -163,9 +225,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    public void insertWrongAnswer(long historyId, String question, String userAnswer,
-                                  String correctAnswer) {
+    // =========================
+    // INSERT WRONG ANSWER
+    // =========================
+
+    public void insertWrongAnswer(
+            long historyId,
+            String question,
+            String userAnswer,
+            String correctAnswer
+    ) {
+
         ContentValues values = new ContentValues();
+
         values.put(COL_HISTORY_ID, historyId);
         values.put(COL_QUESTION, question);
         values.put(COL_USER_ANSWER, userAnswer);
@@ -176,54 +248,221 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    public List<QuizHistory> getHistoryByUser(int userId) {
-        return queryHistory(COL_USER_ID + " = ?", new String[]{String.valueOf(userId)},
-                COL_PLAYED_AT + " DESC, " + COL_ID + " DESC", null);
+    // =========================
+    // COUNT WRONG ANSWERS
+    // =========================
+
+    private int getWrongAnswerCount(
+            SQLiteDatabase db,
+            int historyId
+    ) {
+
+        String query =
+                "SELECT COUNT(*) FROM " + TABLE_WRONG_ANSWERS
+                        + " WHERE " + COL_HISTORY_ID + " = ?";
+
+        try (
+                Cursor cursor = db.rawQuery(
+                        query,
+                        new String[]{String.valueOf(historyId)}
+                )
+        ) {
+
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+
+        return 0;
     }
+
+    // =========================
+    // GET HISTORY BY USER
+    // =========================
+
+    public List<QuizHistory> getHistoryByUser(int userId) {
+
+        return queryHistory(
+                COL_USER_ID + " = ?",
+                new String[]{String.valueOf(userId)},
+                COL_PLAYED_AT + " DESC, " + COL_ID + " DESC",
+                null
+        );
+    }
+
+    // =========================
+    // GET HISTORY BY ID
+    // =========================
+
+    public QuizHistory getHistoryById(
+            int historyId,
+            int userId
+    ) {
+
+        String selection =
+                COL_ID + " = ? AND " + COL_USER_ID + " = ?";
+
+        String[] selectionArgs = {
+                String.valueOf(historyId),
+                String.valueOf(userId)
+        };
+
+        try (
+                SQLiteDatabase db = getReadableDatabase();
+                Cursor cursor = db.query(
+                        TABLE_QUIZ_HISTORY,
+                        null,
+                        selection,
+                        selectionArgs,
+                        null,
+                        null,
+                        null
+                )
+        ) {
+
+            if (!cursor.moveToFirst()) {
+                return null;
+            }
+
+            QuizHistory history = new QuizHistory(
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_USER_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_DIFFICULTY)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_SCORE)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_TOTAL)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_PLAYED_AT))
+            );
+
+            // Hitung jawaban benar
+            int wrongCount = getWrongAnswerCount(db, historyId);
+
+            int correctCount = Math.max(
+                    0,
+                    history.getTotal() - wrongCount
+            );
+
+            history.setCorrectCount(correctCount);
+
+            return history;
+        }
+    }
+
+    // =========================
+    // LEADERBOARD
+    // =========================
 
     public List<QuizHistory> getLeaderboard(String category) {
-        String selection = category == null ? null : COL_CATEGORY + " = ?";
-        String[] selectionArgs = category == null ? null : new String[]{category};
+
+        String selection = category == null
+                ? null
+                : COL_CATEGORY + " = ?";
+
+        String[] selectionArgs = category == null
+                ? null
+                : new String[]{category};
+
         // Equal scores: whoever got there first ranks higher
-        return queryHistory(selection, selectionArgs,
-                COL_SCORE + " DESC, " + COL_PLAYED_AT + " ASC", "10");
+        return queryHistory(
+                selection,
+                selectionArgs,
+                COL_SCORE + " DESC, " + COL_PLAYED_AT + " ASC",
+                "10"
+        );
     }
 
-    private List<QuizHistory> queryHistory(String selection, String[] selectionArgs,
-                                           String orderBy, String limit) {
+    // =========================
+    // QUERY HISTORY
+    // =========================
+
+    private List<QuizHistory> queryHistory(
+            String selection,
+            String[] selectionArgs,
+            String orderBy,
+            String limit
+    ) {
+
         List<QuizHistory> list = new ArrayList<>();
-        try (SQLiteDatabase db = getReadableDatabase();
-             Cursor cursor = db.query(TABLE_QUIZ_HISTORY, null, selection, selectionArgs,
-                     null, null, orderBy, limit)) {
+
+        try (
+                SQLiteDatabase db = getReadableDatabase();
+                Cursor cursor = db.query(
+                        TABLE_QUIZ_HISTORY,
+                        null,
+                        selection,
+                        selectionArgs,
+                        null,
+                        null,
+                        orderBy,
+                        limit
+                )
+        ) {
+
             while (cursor.moveToNext()) {
-                list.add(new QuizHistory(
+
+                QuizHistory history = new QuizHistory(
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_USER_ID)),
                         cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY)),
                         cursor.getString(cursor.getColumnIndexOrThrow(COL_DIFFICULTY)),
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_SCORE)),
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_TOTAL)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(COL_PLAYED_AT))));
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_PLAYED_AT))
+                );
+
+                // Hitung jawaban benar untuk setiap riwayat
+                int wrongCount = getWrongAnswerCount(
+                        db,
+                        history.getId()
+                );
+
+                int correctCount = Math.max(
+                        0,
+                        history.getTotal() - wrongCount
+                );
+
+                history.setCorrectCount(correctCount);
+
+                list.add(history);
             }
         }
+
         return list;
     }
 
+    // =========================
+    // GET WRONG ANSWERS BY HISTORY
+    // =========================
+
     public List<WrongAnswer> getWrongAnswersByHistory(int historyId) {
+
         List<WrongAnswer> list = new ArrayList<>();
-        try (SQLiteDatabase db = getReadableDatabase();
-             Cursor cursor = db.query(TABLE_WRONG_ANSWERS, null,
-                     COL_HISTORY_ID + " = ?", new String[]{String.valueOf(historyId)},
-                     null, null, COL_ID + " ASC")) {
+
+        try (
+                SQLiteDatabase db = getReadableDatabase();
+                Cursor cursor = db.query(
+                        TABLE_WRONG_ANSWERS,
+                        null,
+                        COL_HISTORY_ID + " = ?",
+                        new String[]{String.valueOf(historyId)},
+                        null,
+                        null,
+                        COL_ID + " ASC"
+                )
+        ) {
+
             while (cursor.moveToNext()) {
+
                 list.add(new WrongAnswer(
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
                         cursor.getInt(cursor.getColumnIndexOrThrow(COL_HISTORY_ID)),
                         cursor.getString(cursor.getColumnIndexOrThrow(COL_QUESTION)),
                         cursor.getString(cursor.getColumnIndexOrThrow(COL_USER_ANSWER)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(COL_CORRECT_ANSWER))));
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_CORRECT_ANSWER))
+                ));
             }
         }
+
         return list;
     }
 }
