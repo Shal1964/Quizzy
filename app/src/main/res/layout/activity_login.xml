@@ -56,7 +56,6 @@
                 android:textColor="@color/text_dark"
                 android:textSize="14sp" />
 
-            <!-- Email -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -148,7 +147,6 @@
                     android:background="#E0E0E0" />
             </LinearLayout>
 
-            <!-- Link ke Register -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

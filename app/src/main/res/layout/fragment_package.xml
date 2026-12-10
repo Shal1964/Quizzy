@@ -29,7 +29,6 @@
             android:src="@drawable/monster_logo" />
     </FrameLayout>
 
-    <!-- Bar kuning berisi nama kategori -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardTitle"
         android:layout_width="0dp"
@@ -54,7 +53,6 @@
             tools:text="Science" />
     </androidx.cardview.widget.CardView>
 
-    <!-- Daftar paket soal -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPackages"
         android:layout_width="0dp"
@@ -71,7 +69,6 @@
         app:layout_constraintTop_toBottomOf="@id/cardTitle"
         tools:listitem="@layout/item_package" />
 
-    <!-- Loading -->
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
@@ -82,7 +79,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cardTitle" />
 
-    <!-- Pesan error / kosong -->
     <TextView
         android:id="@+id/tvMessage"
         android:layout_width="0dp"

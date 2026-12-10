@@ -92,7 +92,7 @@ public class RegisterActivity extends AppCompatActivity {
         boolean success = db.registerUser(email, password, phone);
         if (success) {
             Toast.makeText(this, "Registration successful, please log in", Toast.LENGTH_SHORT).show();
-            finish(); // kembali ke halaman Login
+            finish();
         } else {
             Toast.makeText(this, "Registration failed, please try again", Toast.LENGTH_SHORT).show();
         }

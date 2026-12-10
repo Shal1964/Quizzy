@@ -8,7 +8,6 @@
     android:background="@color/butter_yellow"
     tools:context=".activities.SplashActivity">
 
-    <!-- Garis bantu posisi -->
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guidelineDome"
         android:layout_width="wrap_content"
@@ -41,7 +40,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/guidelineDome" />
 
-    <!-- Monster -->
     <ImageView
         android:id="@+id/ivMonster"
         android:layout_width="0dp"
@@ -98,7 +96,6 @@
             android:textColor="@android:color/black" />
     </LinearLayout>
 
-    <!-- Tombol -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnStart"
         android:layout_width="0dp"

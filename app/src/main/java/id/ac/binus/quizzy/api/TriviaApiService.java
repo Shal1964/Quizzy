@@ -12,14 +12,12 @@ import retrofit2.http.Query;
 
 public interface TriviaApiService {
 
-    // Mengambil daftar tag atau topik dari API
     @GET("v2/tag-registry")
     Call<List<TriviaTag>> getTagRegistry(
             @Query("language") String language,
             @Query("types") String types
     );
 
-    // Menghitung jumlah pertanyaan berdasarkan filter
     @GET("v2/questions/count")
     Call<QuestionCount> getQuestionCount(
             @Query("categories") String categories,
@@ -30,7 +28,6 @@ public interface TriviaApiService {
             @Query("contentFilter") String contentFilter
     );
 
-    // Mengambil daftar pertanyaan berdasarkan filter
     @GET("v2/questions")
     Call<List<TriviaQuestion>> getQuestions(
             @Query("limit") int limit,

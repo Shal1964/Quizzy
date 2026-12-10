@@ -3,6 +3,7 @@ package id.ac.binus.quizzy.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -58,7 +59,6 @@ public class ResultActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_result);
 
-        // Mengatur system bar tanpa menghilangkan padding XML
         View main = findViewById(R.id.main);
 
         int left = main.getPaddingLeft();
@@ -85,14 +85,12 @@ public class ResultActivity extends AppCompatActivity {
         databaseHelper = new DatabaseHelper(this);
         sessionManager = new SessionManager(this);
 
-        // Memeriksa apakah halaman dibuka dari History
         isHistoryMode = getIntent().hasExtra(
                 HistoryActivity.EXTRA_HISTORY_ID
         );
 
         if (isHistoryMode) {
 
-            // Mengambil data kuis lama dari SQLite
             if (!loadHistoryData()) {
 
                 Toast.makeText(
@@ -107,10 +105,8 @@ public class ResultActivity extends AppCompatActivity {
 
         } else {
 
-            // Mengambil data hasil kuis yang baru selesai
             readIntentData();
 
-            // Memisahkan jawaban benar dan salah
             splitAnswers();
         }
 
@@ -124,10 +120,6 @@ public class ResultActivity extends AppCompatActivity {
             saveToDatabase();
         }
     }
-
-    // =========================================
-    // MEMBACA DATA KUIS BARU DARI INTENT
-    // =========================================
 
     private void readIntentData() {
 
@@ -171,10 +163,6 @@ public class ResultActivity extends AppCompatActivity {
         }
     }
 
-    // =========================================
-    // MEMBACA DATA KUIS LAMA DARI SQLITE
-    // =========================================
-
     private boolean loadHistoryData() {
 
         // Mengambil ID riwayat dari Intent.
@@ -202,7 +190,6 @@ public class ResultActivity extends AppCompatActivity {
 
         int historyId = (int) historyIdValue;
 
-        // Memastikan pengguna masih login
         if (!sessionManager.isLoggedIn()) {
             return false;
         }
@@ -213,7 +200,6 @@ public class ResultActivity extends AppCompatActivity {
             return false;
         }
 
-        // Mengambil riwayat berdasarkan ID dan pemiliknya
         QuizHistory history = databaseHelper.getHistoryById(
                 historyId,
                 userId
@@ -223,7 +209,6 @@ public class ResultActivity extends AppCompatActivity {
             return false;
         }
 
-        // Mengisi informasi hasil kuis
         categoryName = history.getCategory();
         difficulty = history.getDifficulty();
 
@@ -231,7 +216,6 @@ public class ResultActivity extends AppCompatActivity {
         correctCount = history.getCorrectCount();
         total = history.getTotal();
 
-        // Mengambil jawaban yang salah dari tabel wrong_answers
         List<WrongAnswer> savedWrongAnswers =
                 databaseHelper.getWrongAnswersByHistory(historyId);
 
@@ -254,13 +238,8 @@ public class ResultActivity extends AppCompatActivity {
         return true;
     }
 
-    // =========================================
-    // MEMISAHKAN JAWABAN KUIS BARU
-    // =========================================
-
     private void splitAnswers() {
 
-        // Memastikan semua array memiliki data yang sesuai
         int answerCount = Math.min(
                 questions.size(),
                 Math.min(
@@ -289,15 +268,18 @@ public class ResultActivity extends AppCompatActivity {
         }
     }
 
-    // =========================================
-    // MENAMPILKAN RINGKASAN HASIL KUIS
-    // =========================================
-
     private void showSummary() {
 
         TextView tvTitle = findViewById(R.id.tv_message_title);
         TextView tvSubtitle = findViewById(R.id.tv_message_subtitle);
         TextView tvScore = findViewById(R.id.tv_score);
+        ImageView ivMascot = findViewById(R.id.iv_result_mascot);
+
+        if (correctCount < 5) {
+            ivMascot.setImageResource(R.drawable.bad_score);
+        } else {
+            ivMascot.setImageResource(R.drawable.result_page);
+        }
 
         double ratio = total == 0
                 ? 0
@@ -335,10 +317,6 @@ public class ResultActivity extends AppCompatActivity {
         );
     }
 
-    // =========================================
-    // MENAMPILKAN DAFTAR JAWABAN
-    // =========================================
-
     private void setupLists() {
 
         List<Row> rows = new ArrayList<>();
@@ -372,10 +350,6 @@ public class ResultActivity extends AppCompatActivity {
         );
     }
 
-    // =========================================
-    // MENGATUR TOMBOL
-    // =========================================
-
     private void setupButtons() {
 
         MaterialButton btnPlayAgain = findViewById(R.id.btn_play_again);
@@ -400,13 +374,8 @@ public class ResultActivity extends AppCompatActivity {
         });
     }
 
-    // =========================================
-    // MENYIMPAN HASIL KUIS BARU
-    // =========================================
-
     private void saveToDatabase() {
 
-        // Pastikan pengguna sudah login
         if (!sessionManager.isLoggedIn()) {
             return;
         }
@@ -429,7 +398,6 @@ public class ResultActivity extends AppCompatActivity {
             return;
         }
 
-        // Menyimpan jawaban yang salah
         for (AnswerItem item : wrongItems) {
 
             databaseHelper.insertWrongAnswer(

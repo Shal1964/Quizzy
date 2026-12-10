@@ -25,12 +25,9 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import id.ac.binus.quizzy.R;
 import id.ac.binus.quizzy.activities.QuizActivity;
@@ -43,6 +40,10 @@ public class PackageFragment extends Fragment {
     private static final String ARG_CATEGORY_KEY = "category_key";
     private static final String ARG_DIFFICULTY = "difficulty";
     private static final int QUESTIONS_PER_QUIZ = 10;
+    private static final int API_LIMIT = 50;          // batas maksimal soal per request dari API
+    private static final int MAX_REQUESTS = 15;       // batas jumlah request agar tidak terlalu lama
+    private static final int MAX_PACKAGES = 30;
+    private static final String BASE_URL = "https://the-trivia-api.com/v2";
 
     private String categoryName;
     private String categoryKey;
@@ -54,7 +55,6 @@ public class PackageFragment extends Fragment {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public PackageFragment() {
-        // Required empty public constructor
     }
 
     public static PackageFragment newInstance(String categoryName, String categoryKey,
@@ -88,7 +88,6 @@ public class PackageFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Judul mengikuti kategori yang dipilih di Home
         TextView tvCategoryTitle = view.findViewById(R.id.tvCategoryTitle);
         tvCategoryTitle.setText(categoryName);
 
@@ -99,7 +98,6 @@ public class PackageFragment extends Fragment {
         rvPackages.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         adapter = new PackageAdapter(quizPackage -> {
-            // Pindah ke halaman soal dengan soal dari paket yang dipilih
             Intent intent = new Intent(requireContext(), QuizActivity.class);
             intent.putExtra("category", categoryKey);
             intent.putExtra("category_name", categoryName);
@@ -112,27 +110,68 @@ public class PackageFragment extends Fragment {
         loadPackages();
     }
 
-    // ===== Ambil data dari API =====
     private void loadPackages() {
         progressBar.setVisibility(View.VISIBLE);
         tvMessage.setVisibility(View.GONE);
 
         new Thread(() -> {
             try {
-                String json = fetchQuestions();
-                List<QuizPackage> packages = buildPackages(json);
+                List<JSONObject> questions = fetchAllQuestions();
+                List<QuizPackage> packages = buildPackages(questions);
                 mainHandler.post(() -> showPackages(packages));
             } catch (Exception e) {
-                mainHandler.post(() -> showMessage(getString(R.string.package_error)));
+                mainHandler.post(() -> {
+                    if (isAdded()) showMessage(getString(R.string.package_error));
+                });
             }
         }).start();
     }
 
-    private String fetchQuestions() throws IOException {
-        String endpoint = "https://the-trivia-api.com/v2/questions?limit=50"
-                + "&categories=" + categoryKey
-                + "&difficulty=" + difficulty;
+    // Ambil soal sebanyak mungkin dari API (maks. 50 per request, urutan acak),
+    // buang duplikat berdasarkan id sampai semua soal terkumpul atau batas request tercapai
+    private List<JSONObject> fetchAllQuestions() throws Exception {
+        int available = fetchQuestionCount();
+        int target = Math.min(available, MAX_PACKAGES * QUESTIONS_PER_QUIZ);
 
+        Map<String, JSONObject> unique = new LinkedHashMap<>();
+        int staleRequests = 0;
+
+        for (int i = 0; i < MAX_REQUESTS && unique.size() < target; i++) {
+            JSONArray batch = new JSONArray(httpGet(BASE_URL + "/questions?limit="
+                    + API_LIMIT + buildFilters()));
+
+            int before = unique.size();
+            for (int j = 0; j < batch.length(); j++) {
+                JSONObject q = batch.getJSONObject(j);
+                unique.put(q.optString("id", q.optString("question")), q);
+            }
+
+            // Berhenti jika beberapa request berturut-turut tidak menambah soal baru
+            staleRequests = unique.size() == before ? staleRequests + 1 : 0;
+            if (staleRequests >= 2) break;
+        }
+        return new ArrayList<>(unique.values());
+    }
+
+    private int fetchQuestionCount() {
+        try {
+            JSONObject json = new JSONObject(httpGet(BASE_URL + "/questions/count?"
+                    + buildFilters().substring(1)));
+            return json.optInt("count", API_LIMIT);
+        } catch (Exception e) {
+            return API_LIMIT;
+        }
+    }
+
+    private String buildFilters() {
+        StringBuilder sb = new StringBuilder("&categories=").append(categoryKey);
+        if (difficulty != null && !difficulty.isEmpty() && !"any".equals(difficulty)) {
+            sb.append("&difficulties=").append(difficulty);
+        }
+        return sb.toString();
+    }
+
+    private String httpGet(String endpoint) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) new URL(endpoint).openConnection();
         try {
             conn.setRequestMethod("GET");
@@ -157,64 +196,24 @@ public class PackageFragment extends Fragment {
         }
     }
 
-    // Kelompokkan soal berdasarkan tag pertama; satu kelompok = satu paket
-    private List<QuizPackage> buildPackages(String json) throws Exception {
-        JSONArray questions = new JSONArray(json);
-        Map<String, JSONArray> groups = new LinkedHashMap<>();
-
-        for (int i = 0; i < questions.length(); i++) {
-            JSONObject q = questions.getJSONObject(i);
-            JSONArray tags = q.optJSONArray("tags");
-            String key = (tags != null && tags.length() > 0) ? tags.getString(0) : "general";
-
-            JSONArray group = groups.get(key);
-            if (group == null) {
-                group = new JSONArray();
-                groups.put(key, group);
-            }
-            group.put(q);
-        }
-
-        // Paket dengan topik terbanyak di atas
-        List<Map.Entry<String, JSONArray>> entries = new ArrayList<>(groups.entrySet());
-        Collections.sort(entries, (a, b) -> b.getValue().length() - a.getValue().length());
-
+    // Bagi soal menjadi unit berisi tepat 10 soal; sisa yang kurang dari 10 tidak dipakai
+    private List<QuizPackage> buildPackages(List<JSONObject> questions) {
         List<QuizPackage> packages = new ArrayList<>();
-        for (Map.Entry<String, JSONArray> entry : entries) {
-            JSONArray quiz = takeTenQuestions(entry.getValue(), questions);
+        int fullPackages = questions.size() / QUESTIONS_PER_QUIZ;
+
+        for (int p = 0; p < fullPackages; p++) {
+            JSONArray quiz = new JSONArray();
+            for (int i = 0; i < QUESTIONS_PER_QUIZ; i++) {
+                quiz.put(questions.get(p * QUESTIONS_PER_QUIZ + i));
+            }
             packages.add(new QuizPackage(
-                    formatTitle(entry.getKey()),
+                    "Unit " + (p + 1),
                     quiz.length(),
                     quiz.toString()));
         }
         return packages;
     }
 
-    // Setiap kuis 10 soal: ambil dari topiknya dulu, kalau kurang tambah dari kategori yang sama
-    private JSONArray takeTenQuestions(JSONArray group, JSONArray allQuestions) throws Exception {
-        Set<JSONObject> picked = new LinkedHashSet<>();
-        for (int i = 0; i < group.length() && picked.size() < QUESTIONS_PER_QUIZ; i++) {
-            picked.add(group.getJSONObject(i));
-        }
-        for (int i = 0; i < allQuestions.length() && picked.size() < QUESTIONS_PER_QUIZ; i++) {
-            picked.add(allQuestions.getJSONObject(i));
-        }
-        return new JSONArray(picked);
-    }
-
-    // "society_and_culture" -> "Society And Culture"
-    private String formatTitle(String raw) {
-        String[] words = raw.replace('_', ' ').split(" ");
-        StringBuilder sb = new StringBuilder();
-        for (String word : words) {
-            if (word.isEmpty()) continue;
-            if (sb.length() > 0) sb.append(' ');
-            sb.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
-        }
-        return sb.toString();
-    }
-
-    // ===== Tampilkan hasil =====
     private void showPackages(List<QuizPackage> packages) {
         if (!isAdded()) return;
         progressBar.setVisibility(View.GONE);

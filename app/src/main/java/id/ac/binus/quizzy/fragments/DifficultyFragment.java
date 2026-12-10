@@ -25,7 +25,6 @@ public class DifficultyFragment extends Fragment {
     private TextView tvHard, tvMedium, tvEasy;
 
     public DifficultyFragment() {
-        // Required empty public constructor
     }
 
     public static DifficultyFragment newInstance(String categoryName, String categoryKey) {

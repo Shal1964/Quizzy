@@ -92,7 +92,6 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Tombol Start -->
     <TextView
         android:id="@+id/tvStart"
         android:layout_width="0dp"

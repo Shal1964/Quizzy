@@ -156,10 +156,8 @@ public class HistoryActivity extends AppCompatActivity {
 
         bottomNavigation.setItemIconTintList(iconColors);
 
-        // Menandai History sebagai menu aktif
         bottomNavigation.setSelectedItemId(R.id.nav_history);
 
-        // Mengatur perpindahan Activity
         bottomNavigation.setOnItemSelectedListener(item -> {
 
             int itemId = item.getItemId();

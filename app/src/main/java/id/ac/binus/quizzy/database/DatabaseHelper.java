@@ -43,10 +43,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_USER_ANSWER = "user_answer";
     public static final String COL_CORRECT_ANSWER = "correct_answer";
 
-    // =========================
-    // CREATE TABLE
-    // =========================
-
     private static final String CREATE_USERS =
             "CREATE TABLE " + TABLE_USERS + " ("
                     + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -111,10 +107,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         onCreate(db);
     }
-
-    // =========================
-    // USER MANAGEMENT
-    // =========================
 
     public boolean registerUser(
             String email,
@@ -194,10 +186,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    // =========================
-    // INSERT QUIZ HISTORY
-    // =========================
-
     public long insertQuizHistory(
             int userId,
             String category,
@@ -225,10 +213,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    // =========================
-    // INSERT WRONG ANSWER
-    // =========================
-
     public void insertWrongAnswer(
             long historyId,
             String question,
@@ -247,10 +231,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             db.insert(TABLE_WRONG_ANSWERS, null, values);
         }
     }
-
-    // =========================
-    // COUNT WRONG ANSWERS
-    // =========================
 
     private int getWrongAnswerCount(
             SQLiteDatabase db,
@@ -276,10 +256,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return 0;
     }
 
-    // =========================
-    // GET HISTORY BY USER
-    // =========================
-
     public List<QuizHistory> getHistoryByUser(int userId) {
 
         return queryHistory(
@@ -289,10 +265,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 null
         );
     }
-
-    // =========================
-    // GET HISTORY BY ID
-    // =========================
 
     public QuizHistory getHistoryById(
             int historyId,
@@ -334,7 +306,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     cursor.getString(cursor.getColumnIndexOrThrow(COL_PLAYED_AT))
             );
 
-            // Hitung jawaban benar
             int wrongCount = getWrongAnswerCount(db, historyId);
 
             int correctCount = Math.max(
@@ -347,10 +318,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             return history;
         }
     }
-
-    // =========================
-    // LEADERBOARD
-    // =========================
 
     public List<QuizHistory> getLeaderboard(String category) {
 
@@ -370,10 +337,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "10"
         );
     }
-
-    // =========================
-    // QUERY HISTORY
-    // =========================
 
     private List<QuizHistory> queryHistory(
             String selection,
@@ -410,7 +373,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getString(cursor.getColumnIndexOrThrow(COL_PLAYED_AT))
                 );
 
-                // Hitung jawaban benar untuk setiap riwayat
                 int wrongCount = getWrongAnswerCount(
                         db,
                         history.getId()
@@ -429,10 +391,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return list;
     }
-
-    // =========================
-    // GET WRONG ANSWERS BY HISTORY
-    // =========================
 
     public List<WrongAnswer> getWrongAnswersByHistory(int historyId) {
 

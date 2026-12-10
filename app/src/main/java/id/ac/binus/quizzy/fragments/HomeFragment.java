@@ -24,7 +24,6 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Id kartu di fragment_home.xml
         int[] cardIds = {
                 R.id.cardArtLiterature, R.id.cardFilmTv,
                 R.id.cardFoodDrink, R.id.cardGeneralKnowledge,
@@ -33,7 +32,6 @@ public class HomeFragment extends Fragment {
                 R.id.cardSocietyCulture, R.id.cardSports
         };
 
-        // Nama kategori dari strings.xml
         int[] nameRes = {
                 R.string.cat_art_literature, R.string.cat_film_tv,
                 R.string.cat_food_drink, R.string.cat_general_knowledge,
@@ -42,7 +40,6 @@ public class HomeFragment extends Fragment {
                 R.string.cat_society_culture, R.string.cat_sports
         };
 
-        // Kunci kategori untuk API (The Trivia API)
         String[] categoryKeys = {
                 "arts_and_literature", "film_and_tv",
                 "food_and_drink", "general_knowledge",

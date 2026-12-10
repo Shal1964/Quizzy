@@ -15,7 +15,6 @@ public class TriviaRepository {
         apiService = RetrofitClient.getApiService();
     }
 
-    // Mengambil soal berdasarkan kategori dan difficulty
     public void getQuestions(
             int limit,
             String category,

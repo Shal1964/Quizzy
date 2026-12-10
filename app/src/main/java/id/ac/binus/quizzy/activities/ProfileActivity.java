@@ -31,7 +31,6 @@ public class ProfileActivity extends AppCompatActivity {
 
     private int userId;
 
-    // Profile views
     private TextView tvProfileName;
     private TextView tvProfileEmail;
     private TextView btnEditName;
@@ -41,18 +40,14 @@ public class ProfileActivity extends AppCompatActivity {
     private EditText etProfileEmail;
     private EditText etProfilePhone;
 
-    // Progress views
     private TextView tvQuizPlayed;
     private TextView tvHighestScore;
 
-    // Buttons
     private MaterialButton btnLogout;
     private MaterialButton btnDelete;
 
-    // Bottom navigation
     private BottomNavigationView bottomNavigation;
 
-    // SharedPreferences untuk menyimpan nama pengguna
     private SharedPreferences profilePreferences;
 
     private String currentEmail = "";
@@ -73,7 +68,6 @@ public class ProfileActivity extends AppCompatActivity {
 
         userId = sessionManager.getUserId();
 
-        // Pastikan pengguna sudah login
         if (!sessionManager.isLoggedIn() || userId == -1) {
             goToLogin();
             return;
@@ -86,7 +80,6 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void initializeViews() {
 
-        // Profile information
         tvProfileName = findViewById(R.id.tvProfileName);
         tvProfileEmail = findViewById(R.id.tvProfileEmail);
 
@@ -97,15 +90,12 @@ public class ProfileActivity extends AppCompatActivity {
         btnEditName = findViewById(R.id.btnEditName);
         btnEditEmail = findViewById(R.id.btnEditEmail);
 
-        // Progress
         tvQuizPlayed = findViewById(R.id.tvQuizPlayed);
         tvHighestScore = findViewById(R.id.tvHighestScore);
 
-        // Buttons
         btnLogout = findViewById(R.id.btnLogout);
         btnDelete = findViewById(R.id.btnDelete);
 
-        // Bottom navigation
         bottomNavigation = findViewById(R.id.bottomNavigation);
     }
 
@@ -283,7 +273,6 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void setupListeners() {
 
-        // Edit name
         btnEditName.setOnClickListener(v -> {
             showEditDialog(
                     "Edit Name",
@@ -293,7 +282,6 @@ public class ProfileActivity extends AppCompatActivity {
             );
         });
 
-        // Edit email
         btnEditEmail.setOnClickListener(v -> {
             showEditDialog(
                     "Edit Gmail",
@@ -304,7 +292,6 @@ public class ProfileActivity extends AppCompatActivity {
             );
         });
 
-        // Edit phone
         etProfilePhone.setOnClickListener(v -> {
             showEditDialog(
                     "Edit Phone Number",
@@ -314,12 +301,10 @@ public class ProfileActivity extends AppCompatActivity {
             );
         });
 
-        // Logout
         btnLogout.setOnClickListener(v -> {
             showLogoutConfirmation();
         });
 
-        // Delete account
         btnDelete.setOnClickListener(v -> {
             showDeleteConfirmation();
         });
@@ -483,7 +468,6 @@ public class ProfileActivity extends AppCompatActivity {
             return false;
         }
 
-        // Update email di SQLite.
         ContentValues values = new ContentValues();
 
         values.put(

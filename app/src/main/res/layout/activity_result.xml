@@ -27,6 +27,7 @@
             android:padding="16dp">
 
             <ImageView
+                android:id="@+id/iv_result_mascot"
                 android:layout_width="110dp"
                 android:layout_height="110dp"
                 android:contentDescription="Mascot"

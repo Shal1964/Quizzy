@@ -27,7 +27,6 @@ public class PackageAdapter extends RecyclerView.Adapter<PackageAdapter.ViewHold
         this.listener = listener;
     }
 
-    // Panggil ini setiap kali data dari API datang
     public void setItems(List<QuizPackage> newItems) {
         items.clear();
         items.addAll(newItems);

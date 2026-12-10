@@ -21,7 +21,6 @@ public class TriviaQuestion {
     private String hint;
     private String explanation;
 
-    // Getters
     public String getId() {
         return id;
     }
@@ -74,7 +73,6 @@ public class TriviaQuestion {
         return explanation;
     }
 
-    // Model untuk object question dari API
     public static class QuestionContent {
 
         private String text;

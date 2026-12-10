@@ -20,7 +20,6 @@
         android:paddingStart="16dp"
         android:paddingEnd="12dp">
 
-        <!-- Nama kategori -->
         <TextView
             android:id="@+id/tvHistoryCategory"
             android:layout_width="0dp"
@@ -31,7 +30,6 @@
             android:textColor="@android:color/black"
             android:textSize="15sp" />
 
-        <!-- Badge jumlah jawaban benar -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="54dp"
             android:layout_height="24dp"
@@ -52,7 +50,6 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Panah kanan -->
         <ImageView
             android:id="@+id/ivHistoryArrow"
             android:layout_width="18dp"

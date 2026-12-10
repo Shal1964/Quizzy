@@ -22,12 +22,10 @@ public class HistoryAdapter
     private final List<QuizHistory> historyList;
     private final OnHistoryClickListener listener;
 
-    // Interface untuk menangani klik card
     public interface OnHistoryClickListener {
         void onHistoryClick(QuizHistory history);
     }
 
-    // Constructor
     public HistoryAdapter(
             List<QuizHistory> historyList,
             OnHistoryClickListener listener
@@ -41,7 +39,6 @@ public class HistoryAdapter
         this.listener = listener;
     }
 
-    // Membuat tampilan setiap card
     @NonNull
     @Override
     public HistoryViewHolder onCreateViewHolder(
@@ -54,7 +51,6 @@ public class HistoryAdapter
         return new HistoryViewHolder(view);
     }
 
-    // Menghubungkan data SQLite ke card
     @Override
     public void onBindViewHolder(
             @NonNull HistoryViewHolder holder,
@@ -64,13 +60,11 @@ public class HistoryAdapter
         holder.bind(history, listener);
     }
 
-    // Jumlah card yang ditampilkan
     @Override
     public int getItemCount() {
         return historyList.size();
     }
 
-    // Memperbarui daftar riwayat
     public void updateData(List<QuizHistory> newHistoryList) {
         historyList.clear();
 
@@ -81,7 +75,6 @@ public class HistoryAdapter
         notifyDataSetChanged();
     }
 
-    // ViewHolder
     static class HistoryViewHolder extends RecyclerView.ViewHolder {
 
         private final MaterialCardView cardHistory;
@@ -102,7 +95,6 @@ public class HistoryAdapter
                 QuizHistory history,
                 OnHistoryClickListener listener
         ) {
-            // Menampilkan nama kategori
             tvHistoryCategory.setText(
                     formatCategory(history.getCategory())
             );
@@ -111,7 +103,6 @@ public class HistoryAdapter
                     history.getCorrectCount() + "/" + history.getTotal()
             );
 
-            // Ketika card diklik
             cardHistory.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onHistoryClick(history);
@@ -119,7 +110,6 @@ public class HistoryAdapter
             });
         }
 
-        // Mengubah category slug menjadi nama yang mudah dibaca
         private String formatCategory(String category) {
 
             if (category == null || category.trim().isEmpty()) {

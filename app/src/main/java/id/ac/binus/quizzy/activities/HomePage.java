@@ -66,15 +66,12 @@ public class HomePage extends AppCompatActivity {
 
         bottomNavigation.setItemIconTintList(iconColors);
 
-        // Menampilkan HomeFragment pertama kali
         if (savedInstanceState == null) {
             showHomeFragment();
         }
 
-        // Menandai Home sebagai menu aktif
         bottomNavigation.setSelectedItemId(R.id.nav_home);
 
-        // Mengatur navigasi setiap menu
         bottomNavigation.setOnItemSelectedListener(item -> {
 
             int itemId = item.getItemId();
@@ -113,7 +110,6 @@ public class HomePage extends AppCompatActivity {
         });
     }
 
-    // Menampilkan halaman Home
     private void showHomeFragment() {
 
         if (getSupportFragmentManager().findFragmentById(

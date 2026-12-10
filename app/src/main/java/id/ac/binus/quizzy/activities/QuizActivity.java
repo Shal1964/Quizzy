@@ -149,7 +149,7 @@ public class QuizActivity extends AppCompatActivity {
     }
 
     private void loadQuestions() {
-        // Soal dari paket sudah ada, tidak perlu ambil dari API lagi
+        // Soal dari unit sudah ada, tidak perlu ambil dari API lagi
         String json = getIntent().getStringExtra("questions_json");
         if (json != null) {
             startQuiz(Arrays.asList(new Gson().fromJson(json, TriviaQuestion[].class)));
@@ -221,7 +221,7 @@ public class QuizActivity extends AppCompatActivity {
     }
 
     private void selectAnswer(MaterialButton button) {
-        if (answered) return; // can't change after submit
+        if (answered) return;
 
         selectedButton = button;
         selectedAnswer = button.getText().toString();

@@ -73,7 +73,6 @@ public class LoginActivity extends AppCompatActivity {
             session.saveLogin(user.getId(), user.getEmail());
             Toast.makeText(this, "Welcome back!", Toast.LENGTH_SHORT).show();
 
-            // Login berhasil -> SplashActivity
             Intent intent = new Intent(LoginActivity.this, SplashActivity.class);
             startActivity(intent);
             finish();
