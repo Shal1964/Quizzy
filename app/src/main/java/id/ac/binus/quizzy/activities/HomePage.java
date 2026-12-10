@@ -1,4 +1,3 @@
-
 package id.ac.binus.quizzy.activities;
 
 import android.content.Intent;
@@ -28,7 +27,6 @@ public class HomePage extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_home_page);
 
-        // Mengatur system bar
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main), (v, insets) -> {
 
@@ -47,15 +45,13 @@ public class HomePage extends AppCompatActivity {
                 }
         );
 
-        // Menghubungkan Bottom Navigation
         bottomNavigation = findViewById(R.id.bottomNavigation);
 
-        // Menghilangkan indikator ungu bawaan Material
         bottomNavigation.setItemBackgroundResource(
                 android.R.color.transparent
         );
 
-        // Mengatur warna ikon aktif dan tidak aktif
+
         int[][] states = new int[][] {
                 new int[] { android.R.attr.state_checked },
                 new int[] {}

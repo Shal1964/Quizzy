@@ -1,4 +1,3 @@
-
 package id.ac.binus.quizzy.models;
 
 public class QuizHistory {

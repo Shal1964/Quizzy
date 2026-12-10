@@ -43,7 +43,6 @@ public class HistoryActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_history);
 
-        // Mengatur system bar
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main), (v, insets) -> {
 
@@ -62,15 +61,13 @@ public class HistoryActivity extends AppCompatActivity {
                 }
         );
 
-        // Inisialisasi database dan session
+
         databaseHelper = new DatabaseHelper(this);
         sessionManager = new SessionManager(this);
 
-        // Menghubungkan komponen XML
         rvHistory = findViewById(R.id.rvHistory);
         tvEmptyHistory = findViewById(R.id.tvEmptyHistory);
 
-        // Mengatur RecyclerView
         rvHistory.setLayoutManager(new LinearLayoutManager(this));
 
         historyAdapter = new HistoryAdapter(
@@ -80,7 +77,6 @@ public class HistoryActivity extends AppCompatActivity {
 
         rvHistory.setAdapter(historyAdapter);
 
-        // Mengatur Bottom Navigation
         setupBottomNavigation();
     }
 
@@ -88,16 +84,12 @@ public class HistoryActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        // Memuat ulang riwayat setiap halaman dibuka
         loadHistory();
     }
-
-    // Mengambil riwayat quiz dari SQLite
     private void loadHistory() {
 
         int userId = sessionManager.getUserId();
 
-        // Jika tidak ada pengguna yang login
         if (!sessionManager.isLoggedIn() || userId == -1) {
 
             historyAdapter.updateData(new ArrayList<>());
@@ -108,14 +100,12 @@ public class HistoryActivity extends AppCompatActivity {
             return;
         }
 
-        // Mengambil riwayat berdasarkan userId
         List<QuizHistory> historyList =
                 databaseHelper.getHistoryByUser(userId);
 
-        // Memasukkan data ke adapter
+
         historyAdapter.updateData(historyList);
 
-        // Mengatur tampilan jika riwayat kosong
         if (historyList.isEmpty()) {
 
             rvHistory.setVisibility(View.GONE);
@@ -128,7 +118,6 @@ public class HistoryActivity extends AppCompatActivity {
         }
     }
 
-    // Membuka detail hasil quiz yang dipilih
     private void openQuizResult(QuizHistory history) {
 
         Intent intent = new Intent(
@@ -144,17 +133,14 @@ public class HistoryActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    // Mengatur Bottom Navigation
     private void setupBottomNavigation() {
 
         bottomNavigation = findViewById(R.id.bottomNavigation);
 
-        // Menghilangkan indikator ungu bawaan Material
         bottomNavigation.setItemBackgroundResource(
                 android.R.color.transparent
         );
 
-        // Warna ikon aktif dan tidak aktif
         int[][] states = new int[][] {
                 new int[] { android.R.attr.state_checked },
                 new int[] {}

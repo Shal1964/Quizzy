@@ -1,4 +1,3 @@
-
 package id.ac.binus.quizzy.models;
 
 import com.google.gson.annotations.SerializedName;

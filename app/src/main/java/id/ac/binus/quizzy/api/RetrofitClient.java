@@ -1,4 +1,3 @@
-
 package id.ac.binus.quizzy.api;
 
 import retrofit2.Retrofit;
